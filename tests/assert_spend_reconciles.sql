@@ -3,7 +3,7 @@ with roi as (
     select sum(spend) as spend from {{ ref('roi_by_channel') }} where scheme = '{{ var("attribution_schemes")[0] }}'
 ),
 src as (
-    select sum(spend) as spend from {{ ref('spend') }}
+    select sum(spend) as spend from {{ ref('ad_spend') }}
 )
 select roi.spend as roi_spend, src.spend as source_spend
 from roi, src

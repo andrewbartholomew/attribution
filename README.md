@@ -10,7 +10,7 @@ is reused unchanged.
 raw events / users / payments / spend
         |  adapters (edit per client)         models/adapters/
         v
-touchpoints  customers  conversions  spend   <- the contract    models/core/_contracts.yml
+touchpoints  customers  conversions  ad_spend  <- the contract    models/core/_contracts.yml
         |
         v   seeds/channel_rules.csv (taxonomy)     macros/credit_weight.sql (schemes)
 attribution_credit   (conversion x touchpoint x scheme, weights sum to 1)

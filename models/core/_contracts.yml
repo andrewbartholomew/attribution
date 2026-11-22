@@ -56,7 +56,7 @@ models:
           - dbt_utils.expression_is_true:
               expression: ">= 0"
 
-  - name: spend
+  - name: ad_spend
     description: Daily ad spend by channel/subchannel/campaign, mapped to the touchpoint taxonomy.
     columns:
       - name: spend_date

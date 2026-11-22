@@ -26,7 +26,7 @@ spend as (
         sum(s.spend) as spend,
         sum(s.impressions) as impressions,
         sum(s.clicks) as clicks
-    from {{ ref('spend') }} s
+    from {{ ref('ad_spend') }} s
     cross join unnest({{ schemes_array() }}) as scheme
     group by 1, 2, 3, 4
 

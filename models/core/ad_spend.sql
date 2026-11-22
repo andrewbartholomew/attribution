@@ -1,4 +1,4 @@
-{#- CONTRACT: spend. Daily spend by channel/subchannel/campaign. -#}
+{#- CONTRACT: ad_spend. Daily spend by channel/subchannel/campaign. -#}
 select
     spend_date,
     coalesce(channel, 'unmapped') as channel,
