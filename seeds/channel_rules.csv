@@ -1,0 +1,22 @@
+rule_id,priority,match_field,pattern,channel,subchannel,notes
+camp_events,5,utm_campaign,"^(webinar|event)_",events,,Campaign-name override example
+sm_email,10,source_medium,"\|(email|e-mail|newsletter)$",email,,
+sm_paid_google,20,source_medium,"^(google|adwords)\|(cpc|ppc|paid_search|paidsearch|sem)$",paid_search,google,
+sm_paid_bing,21,source_medium,"^(bing|microsoft)\|(cpc|ppc|paid_search|paidsearch|sem)$",paid_search,bing,
+sm_paid_search_other,22,source_medium,"\|(cpc|ppc|paid_search|paidsearch|sem)$",paid_search,other,
+sm_paid_meta,30,source_medium,"^(facebook|fb|instagram|ig|meta)\|(paid.*|cpc|ppc)$",paid_social,meta,
+sm_paid_linkedin,31,source_medium,"^linkedin\|(paid.*|cpc|ppc|sponsored.*)$",paid_social,linkedin,
+sm_paid_reddit,32,source_medium,"^reddit\|(paid.*|cpc|ppc)$",paid_social,reddit,
+sm_paid_social_other,39,source_medium,"\|(paid_social|paidsocial|paid-social)$",paid_social,other,
+sm_display,40,source_medium,"\|(display|banner|programmatic|cpm)$",paid_display,,
+sm_affiliate,45,source_medium,"\|affiliate$",affiliate,,
+sm_partner,46,source_medium,"\|partner$",partner,,
+sm_organic_social,50,source_medium,"\|(organic_social|social|social-organic)$",organic_social,,
+sm_referral,60,source_medium,"\|referral$",referral,,
+sm_organic_search,65,source_medium,"\|(organic|organic_search|seo)$",organic_search,,
+ref_llm,100,referrer_host,"(^|\.)(chatgpt\.com|chat\.openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com|you\.com)$",organic_ai,,Before search engines: gemini.google.com would match google
+ref_search,110,referrer_host,"(^|\.)(google|bing|duckduckgo|yahoo|ecosia|baidu|yandex|kagi|search\.brave)\.[a-z.]+$",organic_search,,
+ref_social,120,referrer_host,"(^|\.)(facebook\.com|instagram\.com|linkedin\.com|lnkd\.in|twitter\.com|t\.co|x\.com|youtube\.com|tiktok\.com|pinterest\.com)$",organic_social,,
+ref_community,125,referrer_host,"(^|\.)(reddit\.com|news\.ycombinator\.com|producthunt\.com)$",community,,
+ref_reviews,130,referrer_host,"(^|\.)(g2\.com|capterra\.com|trustpilot\.com|getapp\.com|softwareadvice\.com)$",review_sites,,
+ref_other,900,referrer_host,".+",referral,,Any other external referrer; subchannel defaults to its registered domain

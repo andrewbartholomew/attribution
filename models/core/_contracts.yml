@@ -1,0 +1,89 @@
+version: 2
+
+# These four tables are the contract. Adapters change per client; everything downstream
+# (credit, roi, dashboards) only ever reads these columns.
+
+models:
+  - name: touchpoints
+    description: >
+      One row per marketing touch (today: a session). Classified into channel/subchannel by
+      seeds/channel_rules.csv. customer_id is null for visitors who never identified.
+    columns:
+      - name: touchpoint_id
+        tests: [unique, not_null]
+      - name: customer_id
+        description: Null until the visitor is identified.
+      - name: touchpoint_type
+        tests:
+          - accepted_values:
+              values: [session, survey, coupon, other]
+      - name: touchpoint_at
+        tests: [not_null]
+      - name: channel
+        tests: [not_null]
+      - name: subchannel
+        tests: [not_null]
+
+  - name: customers
+    description: One row per customer (a signed-up user).
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: signup_at
+        tests: [not_null]
+      - name: first_payment_at
+        description: Null for free users who never paid.
+
+  - name: conversions
+    description: >
+      One row per customer x conversion_type. value is revenue (0 for signup;
+      ltv_window_days of payment revenue for first_payment).
+    columns:
+      - name: conversion_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships: {to: ref('customers'), field: customer_id}
+      - name: conversion_type
+        tests:
+          - accepted_values:
+              values: [signup, first_payment]
+      - name: converted_at
+        tests: [not_null]
+      - name: value
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+
+  - name: spend
+    description: Daily ad spend by channel/subchannel/campaign, mapped to the touchpoint taxonomy.
+    columns:
+      - name: spend_date
+        tests: [not_null]
+      - name: channel
+        tests: [not_null]
+      - name: spend
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0"
+
+  - name: attribution_credit
+    description: >
+      Long format: one row per conversion x touchpoint x scheme with weight > 0.
+      Weights sum to 1 per conversion x scheme (tested). Unattributed conversions carry
+      channel = 'unattributed'.
+    columns:
+      - name: scheme
+        tests:
+          - accepted_values:
+              values: [first_touch, last_touch, equal_weight, position_based]
+      - name: weight
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "> 0 and weight <= 1"
+
+  - name: roi_by_channel
+    description: >
+      Daily credit and spend by scheme x channel x subchannel. Spend repeats across schemes,
+      so filter to a single scheme before summing.

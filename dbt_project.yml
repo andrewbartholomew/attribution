@@ -1,0 +1,53 @@
+name: attribution
+version: '0.1.0'
+config-version: 2
+profile: attribution
+
+model-paths: [models]
+macro-paths: [macros]
+seed-paths: [seeds, demo/seeds]
+test-paths: [tests]
+clean-targets: [target, dbt_packages]
+
+vars:
+  # Set false on a real client: adapters then read source('raw', ...) instead of demo seeds.
+  use_demo_data: true
+
+  # --- per-client settings (override in the client's copy of this file) ---
+  own_domains: ['acmepay.example']      # referrers from these hosts are treated as internal navigation
+  session_timeout_minutes: 30
+  attribution_window_days: 30           # how far back from a conversion a touchpoint can earn credit
+  conversion_grace_minutes: 5           # absorbs lag between session logging and conversion events
+  drop_nonfirst_direct: true            # direct visits only count when they are the first touch
+  ltv_window_days: 90                   # first_payment conversion value = revenue in this window
+  attribution_schemes: [first_touch, last_touch, equal_weight, position_based]
+
+  # --- data quality thresholds (tests warn, not fail) ---
+  max_unclassified_share: 0.20
+  max_unattributed_share: 0.50
+
+models:
+  attribution:
+    adapters:
+      +materialized: table
+    core:
+      +materialized: table
+    reporting:
+      +materialized: table
+
+seeds:
+  attribution:
+    channel_rules:
+      +column_types: {priority: int64}
+    raw_events:
+      +enabled: "{{ var('use_demo_data', true) }}"
+      +column_types: {event_at: timestamp}
+    raw_users:
+      +enabled: "{{ var('use_demo_data', true) }}"
+      +column_types: {signup_at: timestamp}
+    raw_payments:
+      +enabled: "{{ var('use_demo_data', true) }}"
+      +column_types: {paid_at: timestamp, amount: numeric}
+    raw_spend:
+      +enabled: "{{ var('use_demo_data', true) }}"
+      +column_types: {spend_date: date, spend: numeric}

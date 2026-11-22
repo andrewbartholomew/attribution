@@ -1,0 +1,12 @@
+# Copy to ~/.dbt/profiles.yml (or point DBT_PROFILES_DIR at this folder) and edit.
+attribution:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      project: attribution-515519
+      dataset: attribution_demo
+      keyfile: /path/to/service-account-key.json   # never commit this file
+      location: US
+      threads: 4

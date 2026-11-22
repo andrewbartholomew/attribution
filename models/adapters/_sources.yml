@@ -1,0 +1,11 @@
+# Only used when use_demo_data is false. Declare the client's raw tables here, then edit the
+# stg_* models so their output columns match the contracts in models/core/_contracts.yml.
+version: 2
+sources:
+  - name: raw
+    # database / schema: set per client
+    tables:
+      - name: events
+      - name: users
+      - name: payments
+      - name: spend

@@ -1,0 +1,6 @@
+platform,channel,subchannel
+google_ads,paid_search,google
+bing_ads,paid_search,bing
+meta_ads,paid_social,meta
+linkedin_ads,paid_social,linkedin
+reddit_ads,paid_social,reddit
